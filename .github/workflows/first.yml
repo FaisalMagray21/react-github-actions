@@ -29,3 +29,10 @@ jobs:
       - name: Make React build
         run: npm run build
         working-directory: react-github-action
+      - name: create artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: react-github-action-build
+          path: react-github-action/dist
+          retention-days: 5
+          
