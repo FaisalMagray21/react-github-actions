@@ -23,6 +23,9 @@ jobs:
       - name: run eslint
         run: npm run lint
         working-directory: react-github-action
+      - name: run tests
+        run: npm test
+        working-directory: react-github-action
       - name: Make React build
         run: npm run build
         working-directory: react-github-action
