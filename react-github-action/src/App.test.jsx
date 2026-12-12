@@ -3,31 +3,41 @@ import { describe, it, expect } from 'vitest'
 import App from './App'
 
 describe('App component', () => {
-  it('heading dikhata hai', () => {
+  // Pehla h1 dikhta hai
+  it('shows the first heading', () => {
     render(<App />)
     expect(
       screen.getByText('hello this is my first github action')
     ).toBeInTheDocument()
   })
 
-  it('welcome message dikhata hai', () => {
+  // h2 dikhta hai
+  it('shows the welcome message', () => {
     render(<App />)
     expect(screen.getByText('Welcome to React!')).toBeInTheDocument()
   })
-it('kr dikhaya ma ny', () => {
+
+  // Baqi do h1 dikhte hain
+  it('shows the "kr dikhaya ma ny" heading', () => {
     render(<App />)
     expect(screen.getByText('kr dikhaya ma ny')).toBeInTheDocument()
   })
-  it('ci/cd pipelines bnana a gya hei', () => {
+
+  it('shows the CI/CD heading', () => {
     render(<App />)
-    expect(screen.getByText('ci/cd pipelines bnana a gya hei')).toBeInTheDocument()
+    expect(
+      screen.getByText('ci/cd pipelines bnana a gya hei')
+    ).toBeInTheDocument()
   })
-  it('h1 aur h2 dono maujood hain', () => {
+
+  // Headings ki ginti
+  it('has exactly 3 h1 headings', () => {
     render(<App />)
-    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 2 })).toBeInTheDocument()
-    expect(screen.getAllByRole('heading', { level: 1 }).length).toBe(3)
-    expect(screen.getAllByRole('heading', { level: 2 }).length).toBe(1)
-    
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(3)
+  })
+
+  it('has exactly 1 h2 heading', () => {
+    render(<App />)
+    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(1)
   })
 })
