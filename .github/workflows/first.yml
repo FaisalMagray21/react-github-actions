@@ -40,8 +40,9 @@ jobs:
           name: react-github-action-build
           path: react-github-action/dist
           retention-days: 5
-           - name: Install Vercel CLI
+      - name: Install Vercel CLI
         run: npm install -g vercel
+        working-directory: react-github-action
 
       - name: Deploy to Vercel
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -49,5 +50,4 @@ jobs:
         working-directory: react-github-action
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          
