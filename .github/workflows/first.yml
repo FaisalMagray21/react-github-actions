@@ -40,3 +40,8 @@ jobs:
           name: react-github-action-build
           path: react-github-action/dist
           retention-days: 5
+      - name: install vercel 
+        run: npm install -g vercel
+        working-directory: react-github-action
+      -  name: Deploy to Vercel
+         run: vercel --prod --yes --token ${{ secrets.VERCEL_TOKEN }}
